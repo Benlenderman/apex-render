@@ -1,0 +1,274 @@
+{
+ "about": "Cue sheet for The front does the work (27.8 s). Times are the picture times in scene/reel.js and index.html.",
+ "seconds": 27.8,
+ "voice": {
+  "file": "audio/vo.mp3"
+ },
+ "words": [
+  0.0,
+  0.24,
+  0.48,
+  0.92,
+  1.12,
+  1.4,
+  1.52,
+  1.6,
+  2.56,
+  2.8,
+  3.28,
+  4.293,
+  4.4,
+  4.56,
+  5.2,
+  5.44,
+  5.84,
+  6.693,
+  6.8,
+  7.16,
+  7.44,
+  7.84,
+  8.88,
+  9.12,
+  9.52,
+  9.84,
+  10.08,
+  10.88,
+  11.04,
+  11.36,
+  11.68,
+  12.58,
+  12.72,
+  13.2,
+  13.52,
+  14.44,
+  14.52,
+  14.64,
+  14.96,
+  15.24,
+  15.44,
+  16.4,
+  16.8,
+  17.24,
+  17.6,
+  18.44,
+  18.52,
+  18.64,
+  19.08,
+  19.44,
+  20.6,
+  20.76,
+  20.88,
+  21.12,
+  21.36,
+  21.6,
+  22.5,
+  22.76,
+  23.08,
+  23.28,
+  23.52,
+  23.84,
+  24.16,
+  24.4,
+  25.2,
+  25.92,
+  26.08,
+  26.4,
+  26.72
+ ],
+ "ticks": [],
+ "events": [
+  {
+   "t": 0.1,
+   "role": "swoosh",
+   "note": "the camera starts its push",
+   "peak": 0.02
+  },
+  {
+   "t": 0.24,
+   "role": "ping",
+   "note": "FRONT BRAKE callout",
+   "peak": 0.04
+  },
+  {
+   "t": 0.35,
+   "role": "press",
+   "note": "the rider squeezes the lever"
+  },
+  {
+   "t": 0.75,
+   "role": "latch",
+   "note": "the pads bite",
+   "peak": 0.06
+  },
+  {
+   "t": 2.15,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 4.2,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 4.56,
+   "role": "press",
+   "note": "brake"
+  },
+  {
+   "t": 5.2,
+   "role": "ping",
+   "note": "WEIGHT callout",
+   "peak": 0.04
+  },
+  {
+   "t": 6.55,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 6.8,
+   "role": "ping",
+   "note": "FRONT TYRE callout",
+   "peak": 0.04
+  },
+  {
+   "t": 7.84,
+   "role": "press",
+   "note": "the tyre is pressed down"
+  },
+  {
+   "t": 10.08,
+   "role": "ping",
+   "note": "stamp GRIP lands"
+  },
+  {
+   "t": 10.82,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 11.04,
+   "role": "ping",
+   "note": "REAR TYRE callout",
+   "peak": 0.04
+  },
+  {
+   "t": 13.2,
+   "role": "slide",
+   "note": "the rear locks and slides",
+   "peak": 0.06,
+   "tail": 1.2
+  },
+  {
+   "t": 13.2,
+   "role": "ping",
+   "note": "stamp LOCK lands"
+  },
+  {
+   "t": 15.24,
+   "role": "ping",
+   "note": "stamp STOP lands"
+  },
+  {
+   "t": 16.36,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 16.4,
+   "role": "press",
+   "note": "slow squeeze"
+  },
+  {
+   "t": 16.4,
+   "role": "ping",
+   "note": "stamp SQUEEZE lands"
+  },
+  {
+   "t": 17.6,
+   "role": "latch",
+   "note": "grab",
+   "peak": 0.06
+  },
+  {
+   "t": 17.6,
+   "role": "ping",
+   "note": "stamp GRAB lands"
+  },
+  {
+   "t": 18.38,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 18.5,
+   "role": "press",
+   "note": "gentle squeeze"
+  },
+  {
+   "t": 19.44,
+   "role": "press",
+   "note": "firmer squeeze"
+  },
+  {
+   "t": 22.45,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 22.6,
+   "role": "ping",
+   "note": "REAR TYRE callout",
+   "peak": 0.04
+  },
+  {
+   "t": 23.52,
+   "role": "slide",
+   "note": "the rear locks and slides",
+   "peak": 0.06,
+   "tail": 1.0
+  },
+  {
+   "t": 25.0,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 25.0,
+   "role": "bubble",
+   "note": "the bubble rises"
+  },
+  {
+   "t": 25.5,
+   "role": "chime",
+   "note": "the bubble lands"
+  }
+ ],
+ "music": {
+  "file": "audio/bed.wav",
+  "make": {
+   "cuts": [
+    2.15,
+    4.2,
+    6.55,
+    10.82,
+    16.36,
+    18.38,
+    22.45,
+    25.0
+   ],
+   "mood": "calm",
+   "seed": 3
+  },
+  "lufs": -34
+ }
+}
