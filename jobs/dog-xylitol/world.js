@@ -42,14 +42,14 @@ const tSugar = g("s2", "sugar"), tPeanut = g("s2", "peanut"), tHide = g("s2", "h
 const beams2 = [1, 2].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(RED).multiplyScalar(2), toneMapped: false, transparent: true })); scene.add(m); return m; });
 
 // ---------- s3: dog + blood sugar graph + liver (x = 16) ----------
-const dog3 = makeDog();
+const dog3 = makeDog(); dog3.fur.transparent = true; // set once: toggling transparent needs a shader recompile
 const liver = new THREE.Group();
 for (const [x, y, z, s] of [[0, 0, 0, 1], [0.05, -0.02, 0.1, 0.75]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), glow(0xd0303a, 2.0)); m.scale.set(1.1 * s, 0.6 * s, 1.4 * s); m.position.set(x, y, z); liver.add(m); }
 liver.position.set(0, -0.02, -0.5); dog3.body.add(liver);
 const tLiver = tag("LIVER", RED);
 // graph: axes + a line that holds level then crashes
-const GX = 14.8, GW = 2.4, GY = 1.55, GH = 1.0, GZ = -0.6;
-scene.add(tube([GX, GY, GZ], [GX + GW, GY, GZ], 0.04, glow(VIOLET, 1.6)), tube([GX, GY, GZ], [GX, GY + GH + 0.1, GZ], 0.04, glow(VIOLET, 1.6)));
+const GX = 14.8, GW = 2.4, GY = 1.3, GH = 0.8, GZ = -0.6;
+const axes = [tube([GX, GY, GZ], [GX + GW, GY, GZ], 0.04, glow(VIOLET, 1.6)), tube([GX, GY, GZ], [GX, GY + GH + 0.1, GZ], 0.04, glow(VIOLET, 1.6))]; scene.add(...axes);
 const panel = new THREE.Mesh(new THREE.PlaneGeometry(GW + 0.4, GH + 0.5), new THREE.MeshBasicMaterial({ color: 0x120e34 })); panel.position.set(GX + GW / 2, GY + GH / 2 + 0.05, GZ - 0.02); scene.add(panel);
 const tBS = tag("BLOOD SUGAR", WHITE, 1.0);
 const NP = 40, curve = (k) => { const u = k / (NP - 1); return [GX + 0.08 + u * (GW - 0.16), GY + 0.15 + GH * 0.65 * (1 - sm(0.45, 0.85, u)) + 0.03 * Math.sin(u * 30) * (1 - sm(0.4, 0.5, u))]; };
@@ -65,7 +65,7 @@ lab2.position.set(24.9, 1.4, 0); scene.add(lab2);
 const hi1 = frameRect(0.78, 0.26, RED), hi2 = frameRect(1.24, 0.26, RED);
 hi1.position.set(23.1, 1.4 + 0.75 - 270 / 512 * 1.5, 0.03); hi2.position.set(24.9, 1.4 + 0.75 - 270 / 512 * 1.5, 0.03);
 const mag = new THREE.Group();
-{ const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 10, 40), glow(GREEN, 2.2)); const lens = new THREE.Mesh(new THREE.CircleGeometry(0.29, 40), new THREE.MeshBasicMaterial({ color: 0x88ffbb, transparent: true, opacity: 0.12, toneMapped: false })); mag.add(ring, lens, tube([0.21, -0.21, 0], [0.5, -0.5, 0], 0.07, glow(GREEN, 1.6))); }
+{ const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 10, 40), glow(GREEN, 1.2)); const lens = new THREE.Mesh(new THREE.CircleGeometry(0.29, 40), new THREE.MeshBasicMaterial({ color: 0x88ffbb, transparent: true, opacity: 0.12, toneMapped: false })); mag.add(ring, lens, tube([0.21, -0.21, 0], [0.5, -0.5, 0], 0.07, glow(GREEN, 1.0))); }
 scene.add(mag);
 const tBirchTag = tag("BIRCH SUGAR", VIOLET, 1.8), tick4 = tick(GREEN, 0.55);
 const tCheck = g("s4", "check"), tLabel4 = g("s4", "label"), tX4 = g("s4", "xylitol"), tBirch = g("s4", "birch");
@@ -112,17 +112,17 @@ endCard(["READ THE LABEL", "NO XYLITOL, EVER."]);
 // ---------- shots (absolute keys) ----------
 const sh = (at, to, A, B) => ({ at, K: [[0, A], [to - at, B]] });
 const SH = [
-  sh(0, T("s2"), [3.0, 1.25, 1.4, 0, 0.85, 0.25, 50], [2.4, 1.15, 1.0, 0, 0.85, 0.2, 48]),
-  sh(T("s2"), tPeanut - 0.1, [7.1, 1.55, 2.0, 7.4, 1.15, -0.5, 46], [7.4, 1.5, 1.7, 7.6, 1.15, -0.5, 46]),
-  sh(tPeanut - 0.1, T("s3"), [8.4, 1.6, 2.1, 8.4, 1.15, -0.5, 50], [8.0, 1.7, 2.6, 8.0, 1.25, -0.5, 54]),
-  sh(T("s3"), tLiverW - 0.15, [16.0, 1.45, 4.4, 16.0, 1.3, -0.2, 50], [16.0, 1.4, 4.0, 16.0, 1.3, -0.2, 50]),
-  sh(tLiverW - 0.15, T("s4"), [16.4, 1.0, 2.2, 16.0, 0.6, 0, 48], [16.3, 0.95, 1.9, 16.0, 0.6, 0, 46]),
-  sh(T("s4"), T("s5"), [24.0, 1.4, 3.6, 24.0, 1.35, 0, 50], [24.0, 1.4, 3.3, 24.0, 1.35, 0, 50]),
+  sh(0, T("s2"), [3.0, 1.35, 2.6, 0.2, 0.95, 0.3, 50], [2.6, 1.3, 2.3, 0.2, 0.95, 0.3, 48]),
+  sh(T("s2"), tPeanut - 0.1, [7.2, 1.5, 2.2, 7.3, 1.2, -0.5, 46], [7.3, 1.45, 1.9, 7.3, 1.2, -0.5, 46]),
+  sh(tPeanut - 0.1, T("s3"), [8.6, 1.5, 2.0, 8.6, 1.15, -0.5, 50], [8.0, 1.6, 4.3, 8.0, 1.25, -0.5, 52]),
+  sh(T("s3"), tLiverW - 0.15, [16.0, 1.4, 5.2, 16.0, 1.15, -0.2, 50], [16.0, 1.35, 4.8, 16.0, 1.15, -0.2, 50]),
+  sh(tLiverW - 0.15, T("s4"), [16.6, 1.1, 2.6, 16.0, 0.6, 0, 48], [16.5, 1.05, 2.3, 16.0, 0.6, 0, 46]),
+  { at: T("s4"), K: [[0, [23.1, 1.8, 3.9, 23.1, 1.7, 0, 50]], [tBirch - 0.5 - T("s4"), [23.15, 1.8, 3.8, 23.15, 1.7, 0, 50]], [tBirch - 0.05 - T("s4"), [24.9, 1.8, 3.8, 24.9, 1.7, 0, 50]], [T("s5") - T("s4"), [24.95, 1.8, 3.7, 24.95, 1.7, 0, 50]]] },
   sh(T("s5"), tPlain - 0.1, [32.6, 1.0, 2.6, 32.0, 0.7, 0, 48], [32.5, 0.95, 2.3, 32.0, 0.7, 0, 48]),
   sh(tPlain - 0.1, T("s6"), [32.2, 1.25, 3.2, 32.3, 0.85, 0, 48], [32.2, 1.2, 2.9, 32.3, 0.85, 0, 48]),
   sh(T("s6"), tCall - 0.1, [40.9, 1.3, 2.2, 40.1, 0.4, -0.2, 48], [40.8, 1.2, 2.0, 40.1, 0.4, -0.2, 48]),
-  sh(tCall - 0.1, T("s7"), [40.2, 1.35, 3.6, 40.2, 1.05, 0, 50], [40.2, 1.3, 3.3, 40.2, 1.05, 0, 50]),
-  sh(T("s7"), END("s8"), [24.0, 1.3, 3.9, 24.0, 1.1, 0, 52], [24.0, 1.3, 3.6, 24.0, 1.1, 0, 52]),
+  sh(tCall - 0.1, T("s7"), [40.3, 1.3, 3.9, 40.3, 0.95, 0, 50], [40.3, 1.25, 3.6, 40.3, 0.95, 0, 50]),
+  sh(T("s7"), END("s8"), [24.0, 1.2, 6.8, 24.0, 1.0, 0, 50], [24.0, 1.2, 6.4, 24.0, 1.0, 0, 50]),
 ];
 
 run("w", (t) => {
@@ -137,23 +137,23 @@ run("w", (t) => {
   // s2: tags and beams on gum pack then jar
   const a1 = sm(tHide - 0.1, tHide + 0.2, t) * (t < T("s3") ? 1 : 0), a2 = sm(tXyl2 - 0.3, tXyl2, t) * (t < T("s3") ? 1 : 0);
   pack2.rotation.y = 0.15 + 0.25 * sm(tSugar, tSugar + 1.0, t); jar2.rotation.y = -0.4 + 0.4 * sm(tPeanut, tPeanut + 0.8, t);
-  label(tX1, 7.3, 1.95 + 0.04 * Math.sin(t * 8), -0.4, 1.1, a1);
-  label(tX2, 8.7, 1.95 + 0.04 * Math.sin(t * 8 + 1), -0.4, 1.1, a2);
-  [[7.3, 1.35, a1], [8.7, 1.45, a2]].forEach(([x, y, a], i) => { const A = V3(x, y, -0.4), B = V3(x, 1.75, -0.4), m = beams2[i]; m.visible = a > 0.01; m.position.copy(A).add(B).multiplyScalar(0.5); m.scale.set(0.03, B.y - A.y, 0.03); m.material.opacity = a; });
+  label(tX1, 7.3, 1.85 + 0.03 * Math.sin(t * 8), -0.4, 0.5, a1);
+  label(tX2, 8.7, 1.85 + 0.03 * Math.sin(t * 8 + 1), -0.4, 0.5, a2);
+  [[7.3, 1.35, a1], [8.7, 1.45, a2]].forEach(([x, y, a], i) => { const A = V3(x, y, -0.4), B = V3(x, 1.72, -0.4), m = beams2[i]; m.visible = a > 0.01; m.position.copy(A).add(B).multiplyScalar(0.5); m.scale.set(0.03, B.y - A.y, 0.03); m.material.opacity = a; });
 
   // s3: dog weakens, graph crashes, liver glows through the fur
   const weak = sm(tCrash, tCrash + 1.2, t), see = sm(tLiverW - 0.15, tLiverW + 0.2, t);
   dog3.set({ x: 16, z: 0.15, h: -Math.PI / 2, walk: t < tCrash ? t * 6 : null, look: -0.45 * weak, bob: -0.12 * weak, wag: 0, vis: t >= T("s3") && t < T("s4") });
-  dog3.tint(weak > 0 ? RED : null, 0.15 + 0.35 * weak);
+  dog3.tint(weak > 0 ? RED : null, (0.15 + 0.35 * weak) * (1 - 0.7 * see));
   dog3.g.position.x = 16 - 0.6 + 0.6 * sm(tIn3 - 0.2, tCrash, t);
-  dog3.fur.transparent = see > 0; dog3.fur.opacity = 1 - 0.7 * see; dog3.fur.depthWrite = see < 0.5;
+  dog3.fur.opacity = 1 - 0.85 * see; dog3.fur.depthWrite = see < 0.5;
   liver.visible = see > 0.01; liver.scale.setScalar(0.8 + 0.25 * see + 0.08 * Math.sin(t * 12) * see);
-  { const lp = new THREE.Vector3(); liver.getWorldPosition(lp); label(tLiver, lp.x, lp.y + 0.55, lp.z + 0.4, 0.75, see * (t < T("s4") ? 1 : 0)); }
+  { const lp = new THREE.Vector3(); liver.getWorldPosition(lp); label(tLiver, lp.x, lp.y + 0.38, lp.z + 0.3, 0.32, see * (t < T("s4") ? 1 : 0)); }
   const fr = sm(tIn3 + 0.1, tCrash + 1.1, t), on3 = t >= T("s3") && t < T("s4");
   segs.forEach((m, k) => (m.visible = on3 && k / segs.length < fr));
   { const k = Math.max(0, Math.min(NP - 1, Math.floor(fr * (NP - 1)))), [x, y] = curve(k); arrow.position.set(x + 0.05, y - 0.08, GZ + 0.05); arrow.visible = on3 && fr > 0.55; }
-  label(tBS, GX + GW / 2, GY + GH + 0.08, GZ + 0.03, 1.0, on3 ? sm(tIn3, tIn3 + 0.3, t) * (1 - see) : 0);
-  panel.visible = on3;
+  label(tBS, GX + GW / 2, GY + GH + 0.12, GZ + 0.03, 0.55, on3 ? sm(tIn3, tIn3 + 0.3, t) * (1 - see) : 0);
+  panel.visible = on3 && see < 0.5; axes.forEach((m) => (m.visible = panel.visible)); segs.forEach((m) => (m.visible = m.visible && see < 0.5)); arrow.visible = arrow.visible && see < 0.5;
 
   // s4: magnifier sweeps label 1 to XYLITOL, then label 2 to BIRCH SUGAR
   const hY = hi1.position.y;
@@ -162,8 +162,8 @@ run("w", (t) => {
   const h1 = sm(tX4 - 0.05, tX4 + 0.15, t), h2 = sm(tBirch, tBirch + 0.2, t);
   hi1.visible = h1 > 0.01; hi1.scale.setScalar(0.6 + 0.4 * h1); hi2.visible = h2 > 0.01; hi2.scale.setScalar(0.6 + 0.4 * h2);
   const on4 = t >= T("s4") && t < T("s5"), tk4 = sm(tBirch + 0.1, tBirch + 0.35, t);
-  label(tBirchTag, 24.9, 2.42 + 0.03 * Math.sin(t * 6), 0.05, 1.3, on4 ? h2 : 0);
-  tick4.position.set(25.75, 2.1, 0.1); tick4.scale.setScalar(Math.max(0.001, tk4)); tick4.visible = on4 && tk4 > 0.01;
+  label(tBirchTag, 24.9, 0.5 + 0.03 * Math.sin(t * 6), 0.1, 0.55, on4 ? h2 : 0);
+  tick4.position.set(25.45, 0.5, 0.15); tick4.scale.setScalar(Math.max(0.001, tk4)); tick4.visible = on4 && tk4 > 0.01;
 
   // s5: bone drops into the dog's mouth, jar slides in, tick pops
   const on5 = t >= T("s5") && t < T("s6") || t >= T("s7");
@@ -179,12 +179,12 @@ run("w", (t) => {
   dog6.set({ x: 39.6, z: -0.15, h: -Math.PI / 2 - 0.2, look: -0.5 + 0.15 * Math.sin(t * 10), jaw: 0.2 + 0.3 * Math.sin(t * 11) ** 2, wag: t * 6, vis: on6 });
   pack6.visible = on6; bits.forEach((b) => (b.visible = on6)); warn6.set(on6 ? sm(tAte - 0.1, tAte + 0.2, t) * (1 - sm(tCall, tCall + 0.3, t)) : 0);
   const pin = sm(tCall - 0.15, tCall + 0.25, t);
-  phone.position.set(40.9, 1.05 + 1.5 * (1 - pin), 0.6); phone.rotation.set(0, -0.2, 0.08 * Math.sin(t * 30) * pin); phone.visible = on6 && pin > 0.01;
+  phone.position.set(40.6, 0.95 + 1.5 * (1 - pin), 0.6); phone.scale.setScalar(0.75); phone.rotation.set(0, -0.2, 0.08 * Math.sin(t * 30) * pin); phone.visible = on6 && pin > 0.01;
   scrA.visible = t < tPet; scrB.visible = t >= tPet;
   rings.forEach((r, i) => { const k = ((t - tCall) * 0.9 + i / 3) % 1; r.position.copy(phone.position).add(V3(0, 0, -0.05)); r.rotation.copy(phone.rotation); r.scale.setScalar(0.9 + 0.9 * k); r.material.opacity = (1 - k) * pin; r.visible = on6 && pin > 0.01; });
 
   // s7: back on the two labels, both highlights, a green tick between them
-  if (t >= T("s7")) { hi1.visible = hi2.visible = true; hi1.scale.setScalar(1); hi2.scale.setScalar(1); mag.visible = false; const k = sm(g("s7", "no") - 0.1, g("s7", "no") + 0.15, t); tick5.visible = k > 0.01; tick5.position.set(24, 0.35, 0.3); tick5.scale.setScalar(Math.max(0.001, 1.1 * k)); }
+  if (t >= T("s7")) { hi1.visible = hi2.visible = true; hi1.scale.setScalar(1); hi2.scale.setScalar(1); mag.visible = false; const k = sm(g("s7", "no") - 0.1, g("s7", "no") + 0.15, t); tick5.visible = k > 0.01; tick5.position.set(24, 0.25, 0.3); tick5.scale.setScalar(Math.max(0.001, 1.1 * k)); }
 
   const shot = shoot(SH, t);
   bloom.strength = 0.8 + 1.0 * shot.punch * shot.punch + overlays(t);
