@@ -1,0 +1,390 @@
+{
+ "about": "Cue sheet for How ABS works (34.0 s). Times are the picture times in scene/reel.js and index.html.",
+ "seconds": 34.0,
+ "voice": {
+  "file": "audio/vo.mp3"
+ },
+ "words": [
+  0.0,
+  0.24,
+  0.4,
+  0.56,
+  1.12,
+  1.36,
+  1.52,
+  1.68,
+  2.72,
+  2.88,
+  3.36,
+  3.6,
+  4.08,
+  4.2,
+  4.32,
+  5.147,
+  5.4,
+  5.68,
+  6.08,
+  7.253,
+  7.52,
+  7.84,
+  8.32,
+  8.48,
+  9.387,
+  9.52,
+  9.84,
+  10.0,
+  10.72,
+  10.96,
+  11.12,
+  11.28,
+  12.107,
+  12.2,
+  12.32,
+  12.72,
+  12.92,
+  13.04,
+  14.04,
+  14.08,
+  14.4,
+  14.8,
+  15.707,
+  15.84,
+  16.08,
+  16.32,
+  16.56,
+  17.6,
+  18.08,
+  19.04,
+  19.36,
+  19.6,
+  20.66,
+  20.84,
+  21.04,
+  21.173,
+  21.28,
+  21.64,
+  21.84,
+  22.0,
+  22.86,
+  23.04,
+  23.24,
+  23.92,
+  24.94,
+  25.04,
+  25.44,
+  25.76,
+  26.533,
+  26.64,
+  27.04,
+  28.04,
+  28.16,
+  28.4,
+  29.28,
+  29.44,
+  29.96,
+  30.08,
+  30.36,
+  31.04,
+  32.0,
+  32.24,
+  32.48,
+  32.92
+ ],
+ "ticks": [
+  3.0,
+  3.25,
+  3.5,
+  3.75,
+  4.0,
+  4.25,
+  4.5,
+  4.75,
+  5.0,
+  5.25,
+  5.5,
+  5.75,
+  6.0,
+  6.25,
+  6.5,
+  6.75,
+  7.0,
+  7.25,
+  7.5,
+  7.75,
+  8.0,
+  8.25,
+  8.5,
+  8.75,
+  25.76,
+  25.81,
+  25.86,
+  25.91,
+  27.32,
+  27.37,
+  27.42,
+  27.47,
+  27.52
+ ],
+ "events": [
+  {
+   "t": 0.1,
+   "role": "swoosh",
+   "note": "the camera starts its push",
+   "peak": 0.02
+  },
+  {
+   "t": 1.3,
+   "role": "press",
+   "note": "the rider squeezes the lever"
+  },
+  {
+   "t": 1.68,
+   "role": "latch",
+   "note": "the pads bite",
+   "peak": 0.06
+  },
+  {
+   "t": 2.6,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 3.36,
+   "role": "ping",
+   "note": "RING callout",
+   "peak": 0.04
+  },
+  {
+   "t": 5.4,
+   "role": "ping",
+   "note": "SENSOR callout",
+   "peak": 0.04
+  },
+  {
+   "t": 7.52,
+   "role": "ping",
+   "note": "COMPUTER callout",
+   "peak": 0.04
+  },
+  {
+   "t": 9.2,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 12.32,
+   "role": "ping",
+   "note": "VALVE callout",
+   "peak": 0.04
+  },
+  {
+   "t": 12.32,
+   "role": "latch",
+   "note": "the valve opens"
+  },
+  {
+   "t": 12.4,
+   "role": "slide",
+   "note": "the pressure lets go"
+  },
+  {
+   "t": 13.04,
+   "role": "ping",
+   "note": "PRESSURE callout",
+   "peak": 0.04
+  },
+  {
+   "t": 14.04,
+   "role": "swoosh",
+   "note": "the wheel spins up",
+   "peak": 0.02
+  },
+  {
+   "t": 16.08,
+   "role": "press",
+   "note": "the pressure comes back"
+  },
+  {
+   "t": 17.1,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 17.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 17.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 18.267,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 18.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 18.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 19.267,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 19.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 19.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 20.267,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 20.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 20.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 21.267,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 21.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 21.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 22.267,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 22.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 22.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 23.267,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 23.6,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 23.933,
+   "role": "ratchet",
+   "note": "release/reapply pulse",
+   "peak": 0.035
+  },
+  {
+   "t": 24.91,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 25.96,
+   "role": "ping",
+   "note": "stamp GRIP lands"
+  },
+  {
+   "t": 26.64,
+   "role": "slide",
+   "note": "the locked tyre slides",
+   "peak": 0.06,
+   "tail": 1.3
+  },
+  {
+   "t": 27.57,
+   "role": "ping",
+   "note": "stamp SLIDE lands"
+  },
+  {
+   "t": 31.0,
+   "role": "swoosh",
+   "note": "cut",
+   "mode": "peak"
+  },
+  {
+   "t": 31.0,
+   "role": "bubble",
+   "note": "the bubble rises"
+  },
+  {
+   "t": 31.5,
+   "role": "chime",
+   "note": "the bubble lands"
+  }
+ ],
+ "music": {
+  "file": "audio/bed.wav",
+  "make": {
+   "cuts": [
+    2.6,
+    9.2,
+    17.1,
+    24.91,
+    31.0
+   ],
+   "mood": "calm",
+   "seed": 3
+  },
+  "lufs": -34
+ }
+}

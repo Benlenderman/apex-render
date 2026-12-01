@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>How ABS works - APEX Cutaway</title>
+    <!--
+      The reel page. Layers, bottom to top: the 3D canvas (scene/reel.js draws it) · the callout overlay (SVG, placed per frame by
+      scene/reel.js) · the ribbon captions · the corner plate · the ask's two pinned lines. The caption timing lives in the JSON plan
+      below and is turned into a timeline by scene/captions.js. What studio.mjs needs from this page is listed in its header.
+      Keep text out of the platform UI zones (studio.mjs inspect --zone instagram|tiktok|shorts): the plate sits 420 px above the bottom.
+    -->
+    <script src="lib/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Manrope"; src: url("fonts/Manrope-Variable.ttf") format("truetype"); font-weight: 200 800; font-display: block; }
+      @font-face { font-family: "VT323"; src: url("fonts/VT323-Regular.ttf") format("truetype"); font-display: block; }
+      @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+      @font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf") format("truetype"); font-display: block; }
+
+      /* colours come from the look (scene/reel.js writes these variables) */
+      :root { --cap: #fff; --capDim: rgba(255, 255, 255, 0.42); --capShadow: 0 2px 14px rgba(0, 0, 0, 0.55); --accent: #f0b34a;
+        --keyBox: #3b6cff; --label: #fff; --plate: rgba(255, 255, 255, 0.62); }
+      html, body { margin: 0; background: #07070a; }
+      #reel { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Manrope", sans-serif; }
+      #reel > * { position: absolute; }
+      #gl, #callouts { inset: 0; width: 1080px; height: 1920px; }
+      #callouts { pointer-events: none; }
+      #callouts .callout-text { font: 700 30px "Manrope", sans-serif; letter-spacing: 0.18em; }
+      .w { display: inline-block; opacity: 0; }
+
+      /* ribbon (Scale Ladder): one line, top third; words step back to dim after they are spoken, the keyword keeps a box */
+      .ribbon { left: 60px; right: 60px; top: 300px; margin: 0; text-align: center; font-size: 62px; line-height: 1.25; font-weight: 400;
+        color: var(--capDim); text-shadow: var(--capShadow); }
+      .ribbon .w { color: var(--capDim); }
+      .ribbon .k { position: relative; margin: 0 4px; padding: 2px 14px; font-weight: 700; }
+      .ribbon .k::before { content: ""; position: absolute; inset: 0; border: 2.5px solid var(--keyBox); border-radius: 6px; opacity: var(--box, 0); }
+      .ribbon .k::after { content: ""; position: absolute; left: -7px; top: -7px; width: 10px; height: 10px; border-radius: 50%; background: var(--keyBox);
+        box-shadow: calc(100% + 4px) calc(100% + 4px) 0 0 var(--keyBox); opacity: var(--box, 0); }
+      /* big (One Take) and poster (Montage) - unused by the template, here so a reel can switch style by changing its class */
+      .big { left: 60px; right: 60px; top: 260px; margin: 0; text-align: center; font-size: 90px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08;
+        color: var(--cap); text-shadow: var(--capShadow); }
+      .poster { left: 70px; right: 70px; top: 360px; margin: 0; font: 400 130px/0.95 "Anton", sans-serif; text-transform: uppercase; color: var(--cap); text-shadow: var(--capShadow); }
+      .big em, .poster .k, .ask em { font-style: normal; color: var(--accent); }
+
+      /* the plate: what this picture is not */
+      #plate { left: 60px; bottom: 420px; font-size: 26px; font-weight: 500; color: var(--plate); }
+      /* the ask's lines: placed by one transform from scene/reel.js; the timeline only fades their words */
+      .ask { left: 0; top: 0; width: 340px; text-align: center; transform-origin: 0 0; will-change: transform; white-space: nowrap;
+        font-size: 52px; font-weight: 700; letter-spacing: -0.01em; color: var(--cap); text-shadow: var(--capShadow); }
+      .ask[data-on="0"] { visibility: hidden; }
+    </style>
+  </head>
+  <body>
+    <main id="reel" data-w="1080" data-h="1920" data-seconds="34.0" data-fps="30">
+      <canvas id="gl" width="1080" height="1920" data-lint="skip"></canvas>
+      <svg id="callouts" xmlns="http://www.w3.org/2000/svg" data-lint="skip"></svg>
+      <p id="r1" class="ribbon"><span class="w">This</span> <span class="w">is</span> <span class="w">what</span> <span class="w k">ABS</span> <span class="w">does</span> <span class="w">when</span> <span class="w">you</span> <span class="w">brake hard.</span></p>
+      <p id="r2" class="ribbon"><span class="w">A</span> <span class="w">toothed</span> <span class="w k">ring</span> <span class="w">spins</span> <span class="w">with</span> <span class="w">the</span> <span class="w">wheel.</span></p>
+      <p id="r3" class="ribbon"><span class="w">A</span> <span class="w k">sensor</span> <span class="w">counts</span> <span class="w">every tooth.</span></p>
+      <p id="r4" class="ribbon"><span class="w">The</span> <span class="w k">computer</span> <span class="w">watches</span> <span class="w">that</span> <span class="w">count.</span></p>
+      <p id="r5" class="ribbon"><span class="w">Wheel</span> <span class="w">slowing</span> <span class="w">too</span> <span class="w">fast?</span> <span class="w">It's</span> <span class="w">about</span> <span class="w">to</span> <span class="w k">lock.</span></p>
+      <p id="r6" class="ribbon"><span class="w">So</span> <span class="w">a</span> <span class="w k">valve</span> <span class="w">lets</span> <span class="w">the</span> <span class="w">pressure go.</span></p>
+      <p id="r7" class="ribbon"><span class="w">The</span> <span class="w">wheel</span> <span class="w k">spins</span> <span class="w">up again.</span></p>
+      <p id="r8" class="ribbon"><span class="w">Then</span> <span class="w">the</span> <span class="w k">pressure</span> <span class="w">comes</span> <span class="w">back.</span></p>
+      <p id="r9" class="ribbon"><span class="w">Release,</span> <span class="w">reapply,</span> <span class="w">many</span> <span class="w k">times</span> <span class="w">a second.</span></p>
+      <p id="r10" class="ribbon"><span class="w">That</span> <span class="w k">pulse</span> <span class="w">in</span> <span class="w">the</span> <span class="w">lever</span> <span class="w">is</span> <span class="w">not</span> <span class="w">a fault.</span></p>
+      <p id="r11" class="ribbon"><span class="w">It's</span> <span class="w">the</span> <span class="w k">valve,</span> <span class="w">working for you.</span></p>
+      <p id="r12" class="ribbon"><span class="w">A</span> <span class="w">rolling</span> <span class="w">tyre</span> <span class="w k">grips.</span> <span class="w">A</span> <span class="w">sliding</span> <span class="w">one doesn't.</span></p>
+      <p id="r13" class="ribbon"><span class="w">So</span> <span class="w">keep</span> <span class="w k">squeezing.</span> <span class="w">Let</span> <span class="w">ABS</span> <span class="w">do</span> <span class="w">the</span> <span class="w">rest.</span></p>
+      <div id="plate">Magnified illustration</div>
+      <div id="ask-above" class="ask" data-on="0"><span class="w">Comment</span></div>
+      <div id="ask-below" class="ask" data-on="0"><span class="w">for</span> <span class="w">free</span> <span class="w">riding</span> <span class="w"><em>app.</em></span></div>
+      <audio src="audio/master.wav" preload="auto"></audio>
+    </main>
+
+    <!-- the plan: the cut times (scene/reel.js reads them from here), the voice's word file if there is one, every caption line's word times
+         (the pops in cue-sheet.json use the same numbers) and when it leaves. `node studio.mjs plan` checks it before anything is drawn. -->
+    <script type="application/json" id="caption-plan">
+      {
+        "seconds": 34.0,
+        "lead": 0.08,
+        "cuts": [2.6, 9.2, 17.1, 24.91, 31.0],
+        "voice": "audio/vo.words.json",
+        "lines": [
+          {"el": "#r1", "style": "ribbon", "words": [0.0, 0.24, 0.4, 0.56, 1.12, 1.36, 1.52, 1.68], "leave": 2.3},
+          {"el": "#r2", "style": "ribbon", "words": [2.72, 2.88, 3.36, 3.6, 4.08, 4.2, 4.32], "leave": 4.84},
+          {"el": "#r3", "style": "ribbon", "words": [5.147, 5.4, 5.68, 6.08], "leave": 6.9},
+          {"el": "#r4", "style": "ribbon", "words": [7.253, 7.52, 7.84, 8.32, 8.48], "leave": 9.05},
+          {"el": "#r5", "style": "ribbon", "words": [9.387, 9.52, 9.84, 10.0, 10.72, 10.96, 11.12, 11.28], "leave": 11.8},
+          {"el": "#r6", "style": "ribbon", "words": [12.107, 12.2, 12.32, 12.72, 12.92, 13.04], "leave": 13.7},
+          {"el": "#r7", "style": "ribbon", "words": [14.04, 14.08, 14.4, 14.8], "leave": 15.4},
+          {"el": "#r8", "style": "ribbon", "words": [15.707, 15.84, 16.08, 16.32, 16.56], "leave": 17.2},
+          {"el": "#r9", "style": "ribbon", "words": [17.6, 18.08, 19.04, 19.36, 19.6], "leave": 20.3},
+          {"el": "#r10", "style": "ribbon", "words": [20.66, 20.84, 21.04, 21.173, 21.28, 21.64, 21.84, 22.0], "leave": 22.55},
+          {"el": "#r11", "style": "ribbon", "words": [22.86, 23.04, 23.24, 23.92], "leave": 24.6},
+          {"el": "#r12", "style": "ribbon", "words": [24.94, 25.04, 25.44, 25.76, 26.533, 26.64, 27.04], "leave": 27.7},
+          {"el": "#r13", "style": "ribbon", "words": [28.04, 28.16, 28.4, 29.28, 29.44, 29.96, 30.08, 30.36], "leave": 30.95},
+          {"el": "#ask-above", "style": "pin", "words": [31.04]},
+          {"el": "#ask-below", "style": "pin", "words": [32.0, 32.24, 32.48, 32.92]}
+        ]
+      }
+    </script>
+    <script type="module">
+      import { startCaptions } from "./scene/captions.js";
+      startCaptions();
+    </script>
+    <script type="module" src="scene/reel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "cutaway-reel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm install --no-audit --no-fund && node studio.mjs prepare",
+    "watch": "node studio.mjs watch",
+    "inspect": "node studio.mjs inspect",
+    "frame": "node studio.mjs frame",
+    "export": "node studio.mjs export"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "playwright": "1.59.1",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,32 @@
+name: cutaway
+run-name: cutaway ${{ inputs.slug }}
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { required: true }
+      args: { required: false, default: "" }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "cutaway/${{ inputs.slug }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: deps
+        working-directory: cutaway/${{ inputs.slug }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: export
+        working-directory: cutaway/${{ inputs.slug }}
+        env:
+          STUDIO_GPU_ARGS: "--use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader"
+        run: time node studio.mjs export --workers 4 ${{ inputs.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.slug }}
+          path: cutaway/${{ inputs.slug }}/renders/reel.mp4
+          retention-days: 3
