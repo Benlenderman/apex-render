@@ -1,0 +1,8 @@
+s1|Your dog begs for a piece of your gum. Never share it.
+s2|Sugar-free gum and some peanut butters hide a sweetener called xylitol.
+s3|In a dog, xylitol can crash blood sugar fast and hurt the liver.
+s4|Check every label for xylitol, sometimes written as birch sugar.
+s5|Give treats made for dogs, or plain peanut butter with no xylitol.
+s6|If your dog ate some, call your vet or a pet poison line right away.
+s7|Read the label. No xylitol, ever.
+s8|Follow for more dog rules.

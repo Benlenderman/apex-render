@@ -1,0 +1,32 @@
+[
+  {
+    "text": "Follow",
+    "start": 0.03,
+    "end": 0.31,
+    "id": "w0"
+  },
+  {
+    "text": "for",
+    "start": 0.31,
+    "end": 0.47,
+    "id": "w1"
+  },
+  {
+    "text": "more",
+    "start": 0.47,
+    "end": 0.68,
+    "id": "w2"
+  },
+  {
+    "text": "dog",
+    "start": 0.68,
+    "end": 0.84,
+    "id": "w3"
+  },
+  {
+    "text": "rules.",
+    "start": 0.84,
+    "end": 1.12,
+    "id": "w4"
+  }
+]

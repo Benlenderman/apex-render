@@ -1,0 +1,3 @@
+{"type":"words","model":"small.en","words":[{"text":"Your","start":0,"end":0.213},{"text":"dog","start":0.213,"end":0.373},{"text":"begs","start":0.373,"end":0.587},{"text":"for","start":0.587,"end":0.747},{"text":"a","start":0.747,"end":0.8},{"text":"piece","start":0.8,"end":1.067},{"text":"of","start":1.067,"end":1.173},{"text":"your","start":1.173,"end":1.387},{"text":"gum.","start":1.387,"end":1.6}],"through":1.6}
+{"type":"words","model":"small.en","words":[{"text":"Never","start":1.6,"end":1.923},{"text":"share","start":1.923,"end":2.246},{"text":"it.","start":2.246,"end":2.44}],"through":2.44}
+{"type":"words","model":"small.en","words":[],"through":2.4558125}
