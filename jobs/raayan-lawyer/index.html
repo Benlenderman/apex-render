@@ -1,0 +1,178 @@
+<!doctype html><html lang="he" dir="rtl" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=block">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1026;font-family:Heebo,Arial,sans-serif;color:#fff}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.night{background:radial-gradient(ellipse at 50% 20%,#1b2350 0%,#0b1026 60%,#070a1a 100%)}
+.morning{background:linear-gradient(180deg,#bcd6f2 0%,#e9eef6 40%,#f4d7b6 100%);color:#0f1f3d}
+.head{position:absolute;top:150px;left:60px;right:60px;text-align:center;font-weight:800;font-size:78px;line-height:1.18;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.head.hook{top:auto;bottom:520px;font-size:96px;font-weight:900}
+.head.low{top:200px;font-size:62px}
+.morning .head{text-shadow:none;font-size:72px}
+.bigclock{position:absolute;top:620px;width:100%;text-align:center;font-size:300px;font-weight:800;letter-spacing:-6px}
+.bigclock.dim{color:#e64b4b;opacity:.9}
+.cvs{position:absolute;top:620px;left:190px;width:700px;height:900px}
+.cv{position:absolute;left:0;width:700px;height:560px;background:#fff;color:#222;border-radius:24px;padding:46px 54px;transform:rotate(var(--r));box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.cv b{display:block;font-size:52px;font-weight:800}.cv span{display:block;font-size:38px;color:#e64b4b;font-weight:700;margin:8px 0 30px}
+.cv i{display:block;height:22px;background:#e3e6ee;border-radius:11px;margin:22px 0}.cv i.s{width:60%}
+.calls{position:absolute;top:620px;left:90px;right:90px}
+.call,.row{display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:32px;padding:34px 40px;margin-bottom:34px}
+.av{width:110px;height:110px;flex:none;border-radius:50%;background:#33406f;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800}
+.av.g{background:#25d366;color:#062b16;width:96px;height:96px;font-size:48px}
+.call b,.row b{display:block;font-size:48px;font-weight:700}.call span,.row span{display:block;font-size:34px;color:#aab3cf}
+.call>div:nth-child(2),.row>div:nth-child(2){flex:1}
+.call em,.row em{font-style:normal;font-size:38px;font-weight:800;padding:12px 26px;border-radius:40px;white-space:nowrap}
+.call em{background:#e64b4b}
+.row.ok em{background:#25d366;color:#062b16}.row.no em{background:rgba(230,75,75,.25);color:#ff8a8a}.row.no{opacity:.75}
+.list{position:absolute;top:560px;left:70px;right:70px}
+.topclock{position:absolute;top:40px;width:100%;text-align:center;font-size:120px;font-weight:800}
+.topclock span{position:absolute;left:0;right:0}
+.chips{position:absolute;top:330px;width:100%;display:flex;justify-content:center;gap:18px;font-size:36px;color:#cfd6ea;align-items:center;font-weight:500}
+.chips span{padding:10px 28px;border-radius:40px;background:rgba(255,255,255,.08);font-weight:800}
+.head.low{top:420px}
+.phone{position:absolute;top:590px;left:110px;width:860px;height:1500px;background:#efe7de;border-radius:70px;border:14px solid #111;overflow:hidden;color:#111}
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:26px 60px;font-size:34px;font-weight:700}
+.notch{width:220px;height:54px;background:#111;border-radius:30px}
+.wa{display:flex;align-items:center;gap:24px;background:#f7f7f7;padding:20px 40px;border-bottom:1px solid #ddd}
+.wa b{display:block;font-size:42px}.wa span{font-size:30px;color:#1f9d55}
+.msgs{padding:30px 34px;display:flex;flex-direction:column;gap:24px}
+.b{max-width:620px;font-size:40px;line-height:1.3;padding:22px 30px 14px;border-radius:30px;box-shadow:0 2px 3px rgba(0,0,0,.12)}
+.b small{display:block;text-align:left;font-size:24px;color:#7a7a7a;margin-top:6px}.b u{text-decoration:none;color:#34b7f1}
+.b.c{background:#d9fdd3;align-self:flex-start;border-top-right-radius:6px}
+.b.r{background:#fff;align-self:flex-end;border-top-left-radius:6px}
+.lock{background:linear-gradient(180deg,#2c4a86 0%,#5b7fb8 45%,#e9a96a 100%);color:#fff;top:560px}
+.day{text-align:center;font-size:40px;opacity:.9}.lockclock{text-align:center;font-size:200px;font-weight:700;line-height:1;margin-bottom:40px}
+.note{margin:0 30px 22px;background:rgba(255,255,255,.92);color:#111;border-radius:34px;padding:26px 34px}
+.note .nt{display:flex;align-items:center;gap:16px;font-size:30px;color:#666;margin-bottom:6px}
+.note .nt img{height:40px;background:#16285a;border-radius:8px;padding:4px 8px}.note .nt b{flex:1;font-size:30px;color:#333}
+.note>b{display:block;font-size:44px;font-weight:800}.note>span{font-size:32px;color:#555}
+.end{background:radial-gradient(ellipse at 50% 40%,#1d3a7a 0%,#0b1838 70%)}
+.logo{position:absolute;top:560px;left:240px;width:600px}
+.tag{position:absolute;top:900px;left:60px;right:60px;text-align:center;font-size:88px;font-weight:900;line-height:1.2}
+.btn{position:absolute;top:1260px;left:270px;width:540px;text-align:center;background:#25d366;color:#062b16;font-size:60px;font-weight:800;padding:34px 0;border-radius:80px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.4" data-width="1080" data-height="1920">
+<div class="clip" data-start="0" data-duration="21.4" data-track-index="1" style="position:absolute;inset:0"><div class="sc night" id="sc1"><div class="bigclock dim">23:40</div><div class="head hook" id="h1">מחפשים עורך דין למשרד? אל תסננו קורות חיים בלילה.</div></div><div class="sc night" id="sc2"><div class="head " id="h2">23:40. ערימת קורות חיים על השולחן.</div><div class="cvs"><div class="cv" id="cv0" style="--r:-3deg;top:0px"><b>קורות חיים</b><span>עו"ד · ליטיגציה</span><i></i><i></i><i class="s"></i></div><div class="cv" id="cv1" style="--r:5deg;top:38px"><b>קורות חיים</b><span>עו"ד · נדל"ן</span><i></i><i></i><i class="s"></i></div><div class="cv" id="cv2" style="--r:-7deg;top:76px"><b>קורות חיים</b><span>עו"ד · מסחרי</span><i></i><i></i><i class="s"></i></div><div class="cv" id="cv3" style="--r:9deg;top:114px"><b>קורות חיים</b><span>מתמחה</span><i></i><i></i><i class="s"></i></div><div class="cv" id="cv4" style="--r:-11deg;top:152px"><b>קורות חיים</b><span>עו"ד · ליטיגציה</span><i></i><i></i><i class="s"></i></div></div></div><div class="sc night" id="sc3"><div class="head " id="h3">בבוקר מתקשרים. אף אחד לא עונה.</div><div class="calls"><div class="call" id="call0"><div class="av">ד</div><div><b>דנה לוי</b><span>שיחה יוצאת · 09:01</span></div><em id="na0">אין מענה</em></div><div class="call" id="call1"><div class="av">א</div><div><b>אורי כהן</b><span>שיחה יוצאת · 09:02</span></div><em id="na1">אין מענה</em></div><div class="call" id="call2"><div class="av">מ</div><div><b>מיכל ברק</b><span>שיחה יוצאת · 09:03</span></div><em id="na2">אין מענה</em></div></div></div><div class="sc night" id="sc4"><div class="topclock"><span id="tc1">02:14</span><span id="tc2">02:15</span></div><div class="chips">ראיין בודק: <span id="ch0">ניסיון</span><span id="ch1">לשכה</span><span id="ch2">זמינות</span></div><div class="head low" id="h4">ראיין שולח לכל מועמד וואטסאפ תוך דקות.</div><div class="head low" id="h5">שואל על ניסיון בליטיגציה ועל חברות בלשכה.</div>
+<div class="phone"><div class="pbar"><span>02:14</span><span class="notch"></span><span>▮▮▮</span></div><div class="wa"><div class="av g">ר</div><div><b>ראיין ג'וב ספייס</b><span>מחובר עכשיו</span></div></div><div class="msgs"><div class="b r" id="b0">היי דנה, ראיתי שהגשת למשרת עו"ד ליטיגציה. אפשר כמה שאלות קצרות?<small>02:14</small></div><div class="b c" id="b1">בטח<small>02:14 <u>✓✓</u></small></div><div class="b r" id="b2">כמה שנות ניסיון יש לך בליטיגציה?<small>02:14</small></div><div class="b c" id="b3">4 שנים, בעיקר מסחרי<small>02:15 <u>✓✓</u></small></div><div class="b r" id="b4">את חברה בלשכת עורכי הדין?<small>02:15</small></div><div class="b c" id="b5">כן, מ-2021<small>02:15 <u>✓✓</u></small></div></div></div></div><div class="sc night" id="sc6"><div class="head " id="h6">מסנן את מי שלא מתאים וקובע ראיון למי שכן.</div><div class="list"><div class="row ok" id="r0"><div class="av">ד</div><div><b>דנה לוי</b><span>ליטיגציה · 4 שנים</span></div><em>✓ 10:00</em></div><div class="row no" id="r1"><div class="av">י</div><div><b>יואב שמש</b><span>מתמחה · בלי רישיון</span></div><em>✕ לא מתאים</em></div><div class="row ok" id="r2"><div class="av">נ</div><div><b>נועה אבן</b><span>ליטיגציה · 6 שנים</span></div><em>✓ 11:30</em></div><div class="row no" id="r3"><div class="av">ר</div><div><b>רון גל</b><span>נדל"ן · שנה</span></div><em>✕ לא מתאים</em></div><div class="row ok" id="r4"><div class="av">מ</div><div><b>מאיה דרור</b><span>מסחרי · 3 שנים</span></div><em>✓ 13:00</em></div></div></div><div class="sc morning" id="sc7"><div class="head" id="h7a">בוקר טוב. יש לכם 3 ראיונות.</div><div class="head " id="h7b">ראיין מראיין. אתם בוחרים.</div><div class="phone lock"><div class="pbar"><span>07:30</span><span class="notch"></span><span>▮▮▮</span></div><div class="day">יום ראשון</div><div class="lockclock">07:30</div><div class="note" id="n0"><div class="nt"><img src="assets/logo.png"><b>ג'וב ספייס</b><span>עכשיו</span></div><b>נקבע לכם ראיון היום ב-10:00</b><span>דנה לוי · ליטיגציה · 4 שנים</span></div><div class="note" id="n1"><div class="nt"><img src="assets/logo.png"><b>ג'וב ספייס</b><span>עכשיו</span></div><b>נקבע לכם ראיון היום ב-11:30</b><span>נועה אבן · ליטיגציה · 6 שנים</span></div><div class="note" id="n2"><div class="nt"><img src="assets/logo.png"><b>ג'וב ספייס</b><span>עכשיו</span></div><b>נקבע לכם ראיון היום ב-13:00</b><span>מאיה דרור · מסחרי · 3 שנים</span></div></div></div><div class="sc end" id="sc8"><img class="logo" id="lg" src="assets/logo.png"><div class="tag" id="tg">ראיין. מגייס גם כשאתם ישנים.</div><div class="btn" id="bn">השאירו פרטים</div></div></div>
+<audio id="a0" class="clip" src="assets/s01.wav" data-start="0.1" data-duration="1.44" data-track-index="10" data-volume="0.5"></audio>
+<audio id="a1" class="clip" src="assets/fx_paper.wav" data-start="3.3" data-duration="1" data-track-index="11" data-volume="0.7"></audio>
+<audio id="a2" class="clip" src="assets/v11.wav" data-start="5.5" data-duration="1.6" data-track-index="12" data-volume="0.35"></audio>
+<audio id="a3" class="clip" src="assets/v41.wav" data-start="7.050000000000001" data-duration="1.19" data-track-index="13" data-volume="0.35"></audio>
+<audio id="a4" class="clip" src="assets/p01.wav" data-start="8.1" data-duration="0.9" data-track-index="14" data-volume="0.45"></audio>
+<audio id="a5" class="clip" src="assets/p02.wav" data-start="8.88" data-duration="0.9" data-track-index="15" data-volume="0.45"></audio>
+<audio id="a6" class="clip" src="assets/p03.wav" data-start="9.67" data-duration="0.9" data-track-index="16" data-volume="0.45"></audio>
+<audio id="a7" class="clip" src="assets/p01.wav" data-start="10.45" data-duration="0.9" data-track-index="17" data-volume="0.45"></audio>
+<audio id="a8" class="clip" src="assets/p02.wav" data-start="11.23" data-duration="0.9" data-track-index="18" data-volume="0.45"></audio>
+<audio id="a9" class="clip" src="assets/p03.wav" data-start="12.02" data-duration="0.9" data-track-index="19" data-volume="0.45"></audio>
+<audio id="a10" class="clip" src="assets/v20.wav" data-start="13.6" data-duration="1.25" data-track-index="20" data-volume="0.3"></audio>
+<audio id="a11" class="clip" src="assets/s10.wav" data-start="13.95" data-duration="0.2" data-track-index="21" data-volume="0.3"></audio>
+<audio id="a12" class="clip" src="assets/v20.wav" data-start="14.3" data-duration="1.25" data-track-index="22" data-volume="0.3"></audio>
+<audio id="a13" class="clip" src="assets/s10.wav" data-start="14.65" data-duration="0.2" data-track-index="23" data-volume="0.3"></audio>
+<audio id="a14" class="clip" src="assets/v20.wav" data-start="15" data-duration="1.25" data-track-index="24" data-volume="0.3"></audio>
+<audio id="a15" class="clip" src="assets/v21.wav" data-start="16.150000000000002" data-duration="1.5" data-track-index="25" data-volume="0.35"></audio>
+<audio id="a16" class="clip" src="assets/s07.wav" data-start="18.4" data-duration="0.4" data-track-index="26" data-volume="0.5"></audio>
+<audio id="a17" class="clip" src="assets/p04.wav" data-start="19.299999999999997" data-duration="0.99" data-track-index="27" data-volume="0.5"></audio>
+<audio id="a18" class="clip" src="assets/s07.wav" data-start="2.75" data-duration="0.4" data-track-index="28" data-volume="0.35"></audio>
+<audio id="a19" class="clip" src="assets/s07.wav" data-start="5.15" data-duration="0.4" data-track-index="29" data-volume="0.35"></audio>
+<audio id="a20" class="clip" src="assets/s07.wav" data-start="7.55" data-duration="0.4" data-track-index="30" data-volume="0.35"></audio>
+<audio id="a21" class="clip" src="assets/s07.wav" data-start="13.149999999999999" data-duration="0.4" data-track-index="31" data-volume="0.35"></audio>
+<audio id="a22" class="clip" src="assets/s07.wav" data-start="15.75" data-duration="0.4" data-track-index="32" data-volume="0.35"></audio>
+<audio id="a23" class="clip" src="assets/s07.wav" data-start="18.349999999999998" data-duration="0.4" data-track-index="33" data-volume="0.35"></audio>
+</div><script>document.fonts.ready.then(()=>{const tl=gsap.timeline({paused:true});
+tl.set("#sc1",{autoAlpha:0},0).set("#sc1",{autoAlpha:1},0).set("#sc1",{autoAlpha:0},2.8);
+tl.set("#sc2",{autoAlpha:0},0).set("#sc2",{autoAlpha:1},2.8).set("#sc2",{autoAlpha:0},5.2);
+tl.set("#sc3",{autoAlpha:0},0).set("#sc3",{autoAlpha:1},5.2).set("#sc3",{autoAlpha:0},7.6);
+tl.set("#sc4",{autoAlpha:0},0).set("#sc4",{autoAlpha:1},7.6).set("#sc4",{autoAlpha:0},13.2);
+tl.set("#sc6",{autoAlpha:0},0).set("#sc6",{autoAlpha:1},13.2).set("#sc6",{autoAlpha:0},15.8);
+tl.set("#sc7",{autoAlpha:0},0).set("#sc7",{autoAlpha:1},15.8).set("#sc7",{autoAlpha:0},18.4);
+tl.set("#sc8",{autoAlpha:0},0).set("#sc8",{autoAlpha:1},18.4);
+tl.fromTo("#h1",{"opacity":0,"y":60},{"opacity":1,"y":0,"duration":0.4,"ease":"power2.out","immediateRender":false},0.150);
+tl.fromTo("#h2",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},2.850);
+tl.fromTo("#cv0",{"opacity":0,"y":-500},{"opacity":1,"y":0,"duration":0.3,"ease":"power3.in","immediateRender":false},3.100);
+tl.fromTo("#cv1",{"opacity":0,"y":-500},{"opacity":1,"y":0,"duration":0.3,"ease":"power3.in","immediateRender":false},3.320);
+tl.fromTo("#cv2",{"opacity":0,"y":-500},{"opacity":1,"y":0,"duration":0.3,"ease":"power3.in","immediateRender":false},3.540);
+tl.fromTo("#cv3",{"opacity":0,"y":-500},{"opacity":1,"y":0,"duration":0.3,"ease":"power3.in","immediateRender":false},3.760);
+tl.fromTo("#cv4",{"opacity":0,"y":-500},{"opacity":1,"y":0,"duration":0.3,"ease":"power3.in","immediateRender":false},3.980);
+tl.fromTo("#h3",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},5.250);
+tl.fromTo("#call0",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.3,"ease":"power2.out","immediateRender":false},5.500);
+tl.fromTo("#na0",{"opacity":0,"scale":1.6},{"opacity":1,"scale":1,"duration":0.2,"immediateRender":false},5.900);
+tl.fromTo("#call1",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.3,"ease":"power2.out","immediateRender":false},6.050);
+tl.fromTo("#na1",{"opacity":0,"scale":1.6},{"opacity":1,"scale":1,"duration":0.2,"immediateRender":false},6.450);
+tl.fromTo("#call2",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.3,"ease":"power2.out","immediateRender":false},6.600);
+tl.fromTo("#na2",{"opacity":0,"scale":1.6},{"opacity":1,"scale":1,"duration":0.2,"immediateRender":false},7.000);
+tl.fromTo("#h4",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},7.650);
+tl.fromTo("#h4",{"opacity":1},{"opacity":0,"duration":0.2,"immediateRender":false},10.300);
+tl.fromTo("#h5",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},10.450);
+tl.fromTo("#b0",{"opacity":0,"y":40,"scale":0.9},{"opacity":1,"y":0,"scale":1,"duration":0.25,"ease":"back.out(1.6)","immediateRender":false},8.100);
+tl.fromTo("#b1",{"opacity":0,"y":40,"scale":0.9},{"opacity":1,"y":0,"scale":1,"duration":0.25,"ease":"back.out(1.6)","immediateRender":false},8.883);
+tl.fromTo("#b2",{"opacity":0,"y":40,"scale":0.9},{"opacity":1,"y":0,"scale":1,"duration":0.25,"ease":"back.out(1.6)","immediateRender":false},9.667);
+tl.fromTo("#b3",{"opacity":0,"y":40,"scale":0.9},{"opacity":1,"y":0,"scale":1,"duration":0.25,"ease":"back.out(1.6)","immediateRender":false},10.450);
+tl.fromTo("#b4",{"opacity":0,"y":40,"scale":0.9},{"opacity":1,"y":0,"scale":1,"duration":0.25,"ease":"back.out(1.6)","immediateRender":false},11.233);
+tl.fromTo("#b5",{"opacity":0,"y":40,"scale":0.9},{"opacity":1,"y":0,"scale":1,"duration":0.25,"ease":"back.out(1.6)","immediateRender":false},12.017);
+tl.fromTo("#ch0",{"backgroundColor":"rgba(255,255,255,0.08)","color":"#cfd6ea"},{"backgroundColor":"#25d366","color":"#062b16","duration":0.2,"immediateRender":false},9.667);
+tl.fromTo("#ch1",{"backgroundColor":"rgba(255,255,255,0.08)","color":"#cfd6ea"},{"backgroundColor":"#25d366","color":"#062b16","duration":0.2,"immediateRender":false},11.233);
+tl.fromTo("#ch2",{"backgroundColor":"rgba(255,255,255,0.08)","color":"#cfd6ea"},{"backgroundColor":"#25d366","color":"#062b16","duration":0.2,"immediateRender":false},12.017);
+tl.fromTo("#tc1",{"opacity":1},{"opacity":0,"duration":0.01,"immediateRender":false},10.400);
+tl.fromTo("#tc2",{"opacity":0},{"opacity":1,"duration":0.01,"immediateRender":false},10.400);
+tl.fromTo("#h6",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},13.250);
+tl.fromTo("#r0",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.25,"ease":"power2.out","immediateRender":false},13.550);
+tl.fromTo("#r1",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.25,"ease":"power2.out","immediateRender":false},13.900);
+tl.fromTo("#r2",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.25,"ease":"power2.out","immediateRender":false},14.250);
+tl.fromTo("#r3",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.25,"ease":"power2.out","immediateRender":false},14.600);
+tl.fromTo("#r4",{"opacity":0,"y":20},{"opacity":1,"y":0,"duration":0.25,"ease":"power2.out","immediateRender":false},14.950);
+tl.fromTo("#h7a",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},15.850);
+tl.fromTo("#h7a",{"opacity":1},{"opacity":0,"duration":0.2,"immediateRender":false},17.150);
+tl.fromTo("#h7b",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.35,"ease":"power2.out","immediateRender":false},17.300);
+tl.fromTo("#n0",{"opacity":0,"y":-30},{"opacity":1,"y":0,"duration":0.3,"ease":"power2.out","immediateRender":false},16.150);
+tl.fromTo("#n1",{"opacity":0,"y":-30},{"opacity":1,"y":0,"duration":0.3,"ease":"power2.out","immediateRender":false},16.500);
+tl.fromTo("#n2",{"opacity":0,"y":-30},{"opacity":1,"y":0,"duration":0.3,"ease":"power2.out","immediateRender":false},16.850);
+tl.fromTo("#lg",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.4,"ease":"power2.out","immediateRender":false},18.500);
+tl.fromTo("#tg",{"opacity":0,"y":30},{"opacity":1,"y":0,"duration":0.4,"ease":"power2.out","immediateRender":false},18.800);
+tl.fromTo("#bn",{"opacity":0,"scale":0.7},{"opacity":1,"scale":1,"duration":0.35,"ease":"back.out(2)","immediateRender":false},19.300);
+tl.fromTo("#bn",{"scale":1},{"scale":1.06,"duration":0.4,"yoyo":true,"repeat":3,"ease":"sine.inOut","immediateRender":false},19.800);
+tl.set({}, {}, 21.4);
+gsap.set("#h1",{"opacity":0,"y":60});
+gsap.set("#h2",{"opacity":0,"y":30});
+gsap.set("#cv0",{"opacity":0,"y":-500});
+gsap.set("#cv1",{"opacity":0,"y":-500});
+gsap.set("#cv2",{"opacity":0,"y":-500});
+gsap.set("#cv3",{"opacity":0,"y":-500});
+gsap.set("#cv4",{"opacity":0,"y":-500});
+gsap.set("#h3",{"opacity":0,"y":30});
+gsap.set("#call0",{"opacity":0,"y":20});
+gsap.set("#na0",{"opacity":0,"scale":1.6});
+gsap.set("#call1",{"opacity":0,"y":20});
+gsap.set("#na1",{"opacity":0,"scale":1.6});
+gsap.set("#call2",{"opacity":0,"y":20});
+gsap.set("#na2",{"opacity":0,"scale":1.6});
+gsap.set("#h4",{"opacity":0,"y":30});
+gsap.set("#h4",{"opacity":1});
+gsap.set("#h5",{"opacity":0,"y":30});
+gsap.set("#b0",{"opacity":0,"y":40,"scale":0.9});
+gsap.set("#b1",{"opacity":0,"y":40,"scale":0.9});
+gsap.set("#b2",{"opacity":0,"y":40,"scale":0.9});
+gsap.set("#b3",{"opacity":0,"y":40,"scale":0.9});
+gsap.set("#b4",{"opacity":0,"y":40,"scale":0.9});
+gsap.set("#b5",{"opacity":0,"y":40,"scale":0.9});
+gsap.set("#ch0",{"backgroundColor":"rgba(255,255,255,0.08)","color":"#cfd6ea"});
+gsap.set("#ch1",{"backgroundColor":"rgba(255,255,255,0.08)","color":"#cfd6ea"});
+gsap.set("#ch2",{"backgroundColor":"rgba(255,255,255,0.08)","color":"#cfd6ea"});
+gsap.set("#tc1",{"opacity":1});
+gsap.set("#tc2",{"opacity":0});
+gsap.set("#h6",{"opacity":0,"y":30});
+gsap.set("#r0",{"opacity":0,"y":20});
+gsap.set("#r1",{"opacity":0,"y":20});
+gsap.set("#r2",{"opacity":0,"y":20});
+gsap.set("#r3",{"opacity":0,"y":20});
+gsap.set("#r4",{"opacity":0,"y":20});
+gsap.set("#h7a",{"opacity":0,"y":30});
+gsap.set("#h7a",{"opacity":1});
+gsap.set("#h7b",{"opacity":0,"y":30});
+gsap.set("#n0",{"opacity":0,"y":-30});
+gsap.set("#n1",{"opacity":0,"y":-30});
+gsap.set("#n2",{"opacity":0,"y":-30});
+gsap.set("#lg",{"opacity":0,"y":30});
+gsap.set("#tg",{"opacity":0,"y":30});
+gsap.set("#bn",{"opacity":0,"scale":0.7});
+gsap.set("#bn",{"scale":1});
+(window.__timelines=window.__timelines||{})["main"]=tl;});</script></body></html>
