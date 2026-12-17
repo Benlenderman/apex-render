@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cg { position: absolute; left: 0; right: 0; top: 1065px; display: flex; justify-content: center; visibility: hidden; }
+    .pill { display: inline-block; background: #ffffff; color: #1b1512; font: 800 60px Inter, sans-serif; letter-spacing: -0.01em; padding: 16px 38px 20px; border-radius: 999px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cg0" class="cg"><span id="cp0" class="pill">Take your time</span></div>
+    <div id="cg1" class="cg"><span id="cp1" class="pill">sweetie</span></div>
+    <div id="cg2" class="cg"><span id="cp2" class="pill">The bakery is</span></div>
+    <div id="cg3" class="cg"><span id="cp3" class="pill">hiring</span></div>
+    <div id="cg4" class="cg"><span id="cp4" class="pill">Just saying</span></div>
+    <div id="cg5" class="cg"><span id="cp5" class="pill">I printed your</span></div>
+    <div id="cg6" class="cg"><span id="cp6" class="pill">resume</span></div>
+    <div id="cg7" class="cg"><span id="cp7" class="pill">Forty times</span></div>
+    <div id="cg8" class="cg"><span id="cp8" class="pill">Who is paying</span></div>
+    <div id="cg9" class="cg"><span id="cp9" class="pill">for this Wi-Fi?</span></div>
+    <div id="cg10" class="cg"><span id="cp10" class="pill">I told the</span></div>
+    <div id="cg11" class="cg"><span id="cp11" class="pill">neighbors you're</span></div>
+    <div id="cg12" class="cg"><span id="cp12" class="pill">a plumber</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cg0", { visibility: "visible" }, 0.310);
+    tl.fromTo("#cp0", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 0.310);
+    tl.set("#cg0", { visibility: "hidden" }, 1.003);
+    tl.set("#cg1", { visibility: "visible" }, 1.003);
+    tl.fromTo("#cp1", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 1.003);
+    tl.set("#cg1", { visibility: "hidden" }, 1.970);
+    tl.set("#cg2", { visibility: "visible" }, 2.197);
+    tl.fromTo("#cp2", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 2.197);
+    tl.set("#cg2", { visibility: "hidden" }, 2.911);
+    tl.set("#cg3", { visibility: "visible" }, 2.911);
+    tl.fromTo("#cp3", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 2.911);
+    tl.set("#cg3", { visibility: "hidden" }, 3.367);
+    tl.set("#cg4", { visibility: "visible" }, 3.367);
+    tl.fromTo("#cp4", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 3.367);
+    tl.set("#cg4", { visibility: "hidden" }, 4.621);
+    tl.set("#cg5", { visibility: "visible" }, 4.831);
+    tl.fromTo("#cp5", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 4.831);
+    tl.set("#cg5", { visibility: "hidden" }, 5.792);
+    tl.set("#cg6", { visibility: "visible" }, 5.792);
+    tl.fromTo("#cp6", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 5.792);
+    tl.set("#cg6", { visibility: "hidden" }, 6.352);
+    tl.set("#cg7", { visibility: "visible" }, 6.352);
+    tl.fromTo("#cp7", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 6.352);
+    tl.set("#cg7", { visibility: "hidden" }, 7.532);
+    tl.set("#cg8", { visibility: "visible" }, 7.742);
+    tl.fromTo("#cp8", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 7.742);
+    tl.set("#cg8", { visibility: "hidden" }, 8.429);
+    tl.set("#cg9", { visibility: "visible" }, 8.429);
+    tl.fromTo("#cp9", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 8.429);
+    tl.set("#cg9", { visibility: "hidden" }, 9.782);
+    tl.set("#cg10", { visibility: "visible" }, 9.992);
+    tl.fromTo("#cp10", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 9.992);
+    tl.set("#cg10", { visibility: "hidden" }, 10.356);
+    tl.set("#cg11", { visibility: "visible" }, 10.356);
+    tl.fromTo("#cp11", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 10.356);
+    tl.set("#cg11", { visibility: "hidden" }, 11.040);
+    tl.set("#cg12", { visibility: "visible" }, 11.040);
+    tl.fromTo("#cp12", { scale: 0.86 }, { scale: 1, duration: 0.1, ease: "back.out(2.2)" }, 11.040);
+    tl.set("#cg12", { visibility: "hidden" }, 11.889);
+    tl.set({}, {}, 12.789);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

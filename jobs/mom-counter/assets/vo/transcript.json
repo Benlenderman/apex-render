@@ -1,0 +1,44 @@
+[
+  {
+    "text": "I",
+    "start": 0.04,
+    "end": 0.08,
+    "id": "w0"
+  },
+  {
+    "text": "told",
+    "start": 0.08,
+    "end": 0.21,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.24,
+    "end": 0.32,
+    "id": "w2"
+  },
+  {
+    "text": "neighbors",
+    "start": 0.39,
+    "end": 0.79,
+    "id": "w3"
+  },
+  {
+    "text": "you're",
+    "start": 0.79,
+    "end": 1.04,
+    "id": "w4"
+  },
+  {
+    "text": "a",
+    "start": 1.04,
+    "end": 1.16,
+    "id": "w5"
+  },
+  {
+    "text": "plumber.",
+    "start": 1.16,
+    "end": 1.55,
+    "id": "w6"
+  }
+]
