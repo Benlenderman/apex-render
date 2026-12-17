@@ -32,7 +32,9 @@ for (const id of Object.keys(W)) {
 let capHtml = "", capJs = "";
 groups.forEach((g, gi) => {
   const gs = Math.max(0, g[0].start - 0.04);
-  const ge = groups[gi + 1] ? Math.min(groups[gi + 1][0].start - 0.04, g.at(-1).end + 0.5) : g.at(-1).end + 0.4;
+  const ge0 = groups[gi + 1] ? Math.min(groups[gi + 1][0].start - 0.04, g.at(-1).end + 0.5) : g.at(-1).end + 0.4;
+  const nb = Object.values(S).map((b) => b[0]).find((b) => b > gs + 0.1) ?? Infinity; // clear the pill before the whip
+  const ge = Math.max(g.at(-1).end, Math.min(ge0, nb - 0.17));
   const text = g.map((w) => w.text).join(" ").replace(/[.,]$/, "");
   capHtml += `    <div id="cg${gi}" class="cg"><span id="cp${gi}" class="pill">${text}</span></div>\n`;
   capJs += `    tl.set("#cg${gi}", { visibility: "visible" }, ${gs.toFixed(3)});

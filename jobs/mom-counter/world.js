@@ -51,16 +51,16 @@ const cake = (() => { // rounded pancake: golden top, pale side
   const prof = [[0, 0.024], [0.105, 0.024], [0.118, 0.019], [0.122, 0.012], [0.118, 0.004], [0.105, 0], [0, 0]].map(([a, b]) => new THREE.Vector2(a, b));
   return (p, y, i) => { const G = new THREE.Group(); G.position.set(Math.sin(i * 2.1) * 0.008, y, Math.cos(i * 1.7) * 0.008); p.add(G); add(G, new THREE.LatheGeometry(prof, 48), M(0xe9b868, 0.8)); add(G, cyl(0.102, 0.104, 0.004), M(0xb8702d, 0.7), 0, 0.0235, 0); return G; };
 })();
-const stack = new THREE.Group(); plate.add(stack); for (let i = 0; i < 6; i++) cake(stack, 0.008 + i * 0.025, i);
-bx(0.045, 0.018, 0.045, 0.01, 0.172, 0.01, M(0xffe48a, 0.35), stack).rotation.y = 0.5;
-for (let i = 0; i < 5; i++) { const d = add(stack, new THREE.CapsuleGeometry(0.011, 0.03 + (i % 3) * 0.03, 6, 12), M(0x8a3d10, 0.15), Math.sin(i * 1.25 - 2.2) * 0.119, 0.135 - (i % 3) * 0.013, Math.cos(i * 1.25 - 2.2) * 0.119); }
-const syrup = add(stack, cyl(0.085, 0.09, 0.005), M(0x8a3d10, 0.12), 0, 0.162, 0);
-const single = new THREE.Group(); plate.add(single); cake(single, 0.008, 0);
+const stack = new THREE.Group(); plate.add(stack); for (let i = 0; i < 6; i++) cake(stack, 0.016 + i * 0.025, i);
+bx(0.045, 0.018, 0.045, 0.01, 0.181, 0.01, M(0xffe48a, 0.35), stack).rotation.y = 0.5;
+for (let i = 0; i < 7; i++) { const a = i * 0.9 - 2.6, L = 0.035 + (i % 3) * 0.028, d = add(stack, new THREE.CapsuleGeometry(0.013, L, 6, 14), M(0x8a3d10, 0.15), Math.sin(a) * 0.119, 0.158 - L / 2, Math.cos(a) * 0.119); d.rotation.y = a; d.scale.z = 0.55; }
+const syrup = add(stack, cyl(0.112, 0.12, 0.009), M(0x8a3d10, 0.12), 0, 0.1685, 0);
+const single = new THREE.Group(); plate.add(single); cake(single, 0.016, 0);
 const paper = canvasTex(512, 660, (x) => { x.fillStyle = "#fffdf8"; x.fillRect(0, 0, 512, 660); x.fillStyle = "#222"; x.font = "900 76px Inter, Arial"; x.textAlign = "center"; x.fillText("RESUME", 256, 100); x.fillStyle = "#333"; x.fillRect(50, 130, 412, 5); x.fillStyle = "#a9a9a9"; for (let i = 0; i < 13; i++) x.fillRect(50, 170 + i * 35, i % 4 === 3 ? 230 : 412, 12); });
 const resumes = onTable((G) => { for (let i = 0; i < 40; i++) { const p = bx(0.25, 0.0038, 0.322, Math.sin(i * 5.1) * 0.005, 0.002 + i * 0.0041, Math.cos(i * 3.7) * 0.005, M(i % 2 ? 0xf7f3ea : 0xddd6c8, 0.95), G); p.rotation.y = Math.sin(i * 7.3) * 0.045; } const t = add(G, new THREE.PlaneGeometry(0.25, 0.322), M(0xffffff, 0.95, { map: paper }), 0, 0.1665, 0); t.rotation.x = -Math.PI / 2; });
 const leds = [];
 const router = onTable((G) => { bx(0.3, 0.045, 0.17, 0, 0.026, 0, M(0x24262b, 0.45), G); for (const s of [-1, 1]) { const a = add(G, cyl(0.008, 0.011, 0.24), M(0x24262b, 0.5), s * 0.12, 0.16, -0.07); a.rotation.z = -s * 0.14; } for (let i = 0; i < 5; i++) { const m = new THREE.MeshBasicMaterial({ color: 0x35f07a, toneMapped: false }); leds.push(m); const l = new THREE.Mesh(sph(0.0075), m); l.position.set(-0.08 + i * 0.04, 0.03, 0.087); G.add(l); } });
-const plunger = onTable((G) => { add(G, new THREE.LatheGeometry([[0.1, 0], [0.098, 0.03], [0.075, 0.075], [0.03, 0.1], [0, 0.104]].map(([a, b]) => new THREE.Vector2(a, b)), 48), M(0xc0392b, 0.45, { side: THREE.DoubleSide })); add(G, cyl(0.013, 0.013, 0.2), wood, 0, 0.19, 0); add(G, sph(0.018), wood, 0, 0.29, 0); });
+const plunger = onTable((G) => { add(G, new THREE.LatheGeometry(new THREE.SplineCurve([[0.1, 0], [0.098, 0.03], [0.075, 0.075], [0.03, 0.1], [0, 0.104]].map(([a, b]) => new THREE.Vector2(a, b))).getPoints(28), 64), M(0xc0392b, 0.45, { side: THREE.DoubleSide })); add(G, cyl(0.013, 0.013, 0.2), wood, 0, 0.19, 0); add(G, sph(0.018), wood, 0, 0.29, 0); });
 
 // ---------- mom ----------
 const skin = M(0xe8ab85, 0.65), skinD = M(0xd98f6b, 0.7), hairM = M(0x5b3825, 0.75), shirt = M(0xd9694f, 0.85), apronM = M(0xf4ead6, 0.9), dark = M(0x2b1a14, 0.6);
@@ -87,11 +87,11 @@ add(head, sph(0.085), hairM, 0, 0.24, -0.07); const tie = add(head, new THREE.To
 const eyes = [-1, 1].map((s) => {
   const E = new THREE.Group(); E.position.set(s * 0.066, 0.018, fz(0.066, 0.018) - 0.018); head.add(E);
   add(E, sph(0.036), M(0xffffff, 0.25)).castShadow = false;
-  const I = new THREE.Group(); E.add(I); add(I, sph(0.0185), M(0x5a3a1e, 0.3), 0, 0, 0.0235).scale.z = 0.8; add(I, sph(0.0105), M(0x0c0806, 0.15), 0, 0, 0.0325).scale.z = 0.7;
-  const c = new THREE.Mesh(sph(0.0042), new THREE.MeshBasicMaterial({ color: 0xffffff })); c.position.set(0.006, 0.008, 0.0375); I.add(c);
-  const half = new THREE.SphereGeometry(0.0395, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2);
+  const I = new THREE.Group(); E.add(I); add(I, sph(0.0185), M(0x5a3a1e, 0.3), 0, 0, 0.0235).scale.z = 0.8; add(I, sph(0.0105), M(0x0c0806, 0.15), 0, 0, 0.0315).scale.z = 0.7;
+  const c = new THREE.Mesh(sph(0.0042), new THREE.MeshBasicMaterial({ color: 0xffffff })); c.position.set(0.006, 0.007, 0.0362); I.add(c);
+  const half = new THREE.SphereGeometry(0.0432, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2);
   const lid = add(E, half, skinD), low = add(E, half, skinD); lid.castShadow = low.castShadow = false; lid.material.side = THREE.DoubleSide;
-  const lash = new THREE.Mesh(new THREE.TorusGeometry(0.0395, 0.0028, 8, 40, Math.PI), dark); lash.rotation.x = Math.PI / 2; lid.add(lash);
+  const lash = new THREE.Mesh(new THREE.TorusGeometry(0.0432, 0.0028, 8, 40, Math.PI), dark); lash.rotation.x = Math.PI / 2; lid.add(lash);
   const brow = add(head, new THREE.CapsuleGeometry(0.0085, 0.05, 6, 14), hairM); brow.castShadow = false;
   const gl = add(head, new THREE.TorusGeometry(0.05, 0.0038, 10, 48), M(0x7a2f2a, 0.3), s * 0.066, 0.008, fz(0.066, 0.01) + 0.026); gl.rotation.y = s * 0.2;
   const arm = add(head, cyl(0.003, 0.003, 0.15), gl.material, s * 0.148, 0.012, 0.1); arm.rotation.set(Math.PI / 2, 0, s * 0.42);
@@ -118,13 +118,13 @@ const arms = [-1, 1].map((s) => {
   add(H, sph(0.036), skin, 0, 0.034, 0).scale.set(0.95, 1.1, 0.5);
   const fs = []; for (let i = 0; i < 4; i++) { const f = add(H, new THREE.CapsuleGeometry(0.0092, 0.042 - Math.abs(i - 1.4) * 0.006, 6, 12), skin, (i - 1.5) * 0.019, 0.093 - Math.abs(i - 1.4) * 0.005, 0.004); f.rotation.z = -(i - 1.5) * 0.08; f.rotation.x = 0.12; f.userData.y = f.position.y; fs.push(f); }
   const th = add(H, new THREE.CapsuleGeometry(0.0105, 0.032, 6, 12), skin, -s * 0.04, 0.045, 0.01); th.rotation.z = s * 0.65;
-  return { s, H, fs, sh: add(mom, sph(0.068), shirt), el: add(mom, sph(0.05), shirt), up: seg(0.066, 0.05, shirt), fo: seg(0.05, 0.042, shirt), wr: seg(0.029, 0.026, skin), cuff: add(mom, sph(0.043), shirt) };
+  return { s, H, fs, sh: add(mom, sph(0.068), shirt), el: add(mom, sph(0.05), shirt), up: seg(0.066, 0.05, shirt), fo: seg(0.05, 0.042, shirt), wr: seg(0.029, 0.026, skin), cuff: add(mom, sph(0.043), shirt), jt: add(mom, sph(0.03), skin), pl: seg(0.029, 0.03, skin) };
 });
 function arm(A, S0, hand, rot, pole) { // two-bone IK
   const L1 = 0.27, L2 = 0.27, d0 = hand.clone().sub(S0), d = Math.min(d0.length(), L1 + L2 - 0.002), dir = d0.normalize(), h = S0.clone().addScaledVector(dir, d);
   const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), k = Math.sqrt(Math.max(0, L1 * L1 - a * a)), pv = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize();
   const E = S0.clone().addScaledVector(dir, a).addScaledVector(pv, k), c = E.clone().lerp(h, 0.72);
-  A.sh.position.copy(S0); A.el.position.copy(E); A.cuff.position.copy(c); A.up(S0, E); A.fo(E, c); A.wr(c, h); A.H.position.copy(h); A.H.rotation.set(...rot);
+  A.sh.position.copy(S0); A.el.position.copy(E); A.cuff.position.copy(c); A.up(S0, E); A.fo(E, c); A.wr(c, h); A.H.position.copy(h); A.H.rotation.set(...rot); A.jt.position.copy(h); A.pl(h, V(0, 0.03, 0).applyEuler(A.H.rotation).add(h)); // rounded wrist that runs into the palm
 }
 const spatula = new THREE.Group(); arms[1].H.add(spatula);
 { const h = add(spatula, cyl(0.009, 0.009, 0.2), wood, 0, 0.05, 0.026); h.rotation.z = Math.PI / 2; bx(0.1, 0.075, 0.005, -0.15, 0.05, 0.026, M(0x3a3d42, 0.4), spatula); }
@@ -154,15 +154,15 @@ function renderAt(t) {
   } else if (id === "s2") { // flips one lonely pancake on the plate, then looks away
     const k = sm(-0.35, 0.02, u), up = sm(0.1, 0.5, u), y = 0.16 * (1 - k * k); single.position.y = y; single.rotation.x = (1 - k) * 1.2; smile = 0.25; lidA = 0.5;
     const a = sm(w("just") - 0.12, w("just") + 0.12, u); turn = 0.38 * a; gx = 0.5 * a; gy = 0.25 * a; brow = [0.004 + 0.014 * a, 0.05]; nod = 0.05 * (1 - a); w0 = 0.044;
-    hands.push([V(-0.3, TY + 0.02, 0.36), flatHand(-1, 0.2)], [V(0.25 + 0.05 * up, TY + 0.15 + 0.12 * up, 0.5 - 0.1 * up), [-0.5, 0.1, 0.5 - 0.3 * up]]);
+    hands.push([V(-0.3, TY + 0.02, 0.36), flatHand(-1, 0.2)], [V(0.3 + 0.04 * up, TY + 0.13 + 0.07 * up, 0.5 - 0.1 * up), [-0.5, 0.1, 0.5 - 0.3 * up]]);
   } else if (id === "s3") { // drops forty resumes next to the empty plate
     const T = w("printed") + 0.12, k = sm(-0.2, T, u), off = sm(T + 0.15, T + 0.55, u), z = 0.6, y = 0.24 * (1 - k * k), thud = Math.exp(-Math.max(0, u - T) * 16) * (u > T ? 1 : 0);
     plate.position.set(-0.23, TY + thud * 0.012, 0.68); resumes.position.set(0.15, TY + y, z); resumes.rotation.y = -0.12; lidA = 0.5; smile = -0.25; brow = [0.004, -0.05]; gy = -0.4 * (1 - sm(T, T + 0.3, u));
     const f = sm(w("forty") - 0.1, w("forty") + 0.08, u); nod = 0.07 * f * (1 - sm(w("times") + 0.2, w("times") + 0.5, u)); lean = 0.12; brow[0] += 0.016 * f; lidA -= 0.14 * f;
     for (const s of [-1, 1]) hands.push([V(0.15 + s * (0.15 + 0.06 * off), TY + y + 0.06 - 0.035 * off, z - 0.07 - 0.12 * off), off > 0.5 ? flatHand(s, 0.2) : [-1.3, s * 0.9, s * 0.2]]);
   } else if (id === "s4") { // leans in over the table
-    const k = sm(-0.35, 0.35, u); lean = 0.1 + 0.3 * k; lidA = 0.68; smile = -0.7; brow = [-0.008, -0.3]; nod = 0.06; router.position.set(0, TY, 0.72); router.rotation.y = -0.1;
-    const r = sm(w("this") - 0.08, w("this") + 0.1, u) * (1 - sm(w("wi") + 0.28, w("wi") + 0.5, u)); gy = -0.6 * r; nod += 0.1 * r; tilt = -0.05;
+    const k = sm(-0.35, 0.35, u); lean = 0.1 + 0.3 * k; lidA = 0.52; smile = -0.7; brow = [-0.008, -0.3]; nod = 0.06; router.position.set(0, TY, 0.72); router.rotation.y = -0.1;
+    const r = sm(w("this") - 0.08, w("this") + 0.1, u) * (1 - sm(w("wi") + 0.28, w("wi") + 0.5, u)); gy = -0.35 * r; nod += 0.1 * r; tilt = -0.05;
     leds.forEach((m, j) => m.color.setHex(Math.sin(t * (7 + j * 2.3) + j) > -0.2 ? 0x35f07a : 0x0c3a1e));
     for (const s of [-1, 1]) hands.push([V(s * 0.33, TY + 0.02, 0.42), flatHand(s, 0.25)]);
   } else { // shrug
