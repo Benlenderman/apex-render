@@ -1,7 +1,7 @@
 name: ig-post
 on:
   schedule:
-    - cron: '*/15 6,10,15,18 14-17 12 *'   # 08/12/17/20 Israel (UTC+2), retried every 15 min in case a run is delayed
+    - cron: '*/15 6,10,15,18 14-17,23 12 *'   # 08/12/17/20 Israel (UTC+2), retried every 15 min in case a run is delayed
   workflow_dispatch:
 permissions:
   contents: write
